@@ -1,0 +1,162 @@
+/* ১. কালার ভেরিয়েবল */
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-sub: #64748b;
+  --border-color: #e2e8f0;
+  --input-bg: #f1f5f9;
+  --shadow: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-main: #f8fafc;
+  --text-sub: #94a3b8;
+  --border-color: #334155;
+  --input-bg: #0f172a;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* ২. গ্লোবাল সেটিংস */
+body { 
+  background: var(--bg-color); 
+  color: var(--text-main); 
+  margin: 0; 
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* ৩. নেভিগেশন বার */
+.top-nav { 
+  background: var(--card-bg); 
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ৪. ড্যাশবোর্ড গ্রিড */
+.dashboard-grid { 
+  display: grid; 
+  grid-template-columns: 1.1fr 0.9fr; 
+  gap: 25px; 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 0 20px; 
+}
+
+/* ৫. কার্ড স্টাইল */
+.card { 
+  background: var(--card-bg); 
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px var(--shadow);
+}
+
+/* ৬. ইনপুট ও ফর্ম (ডার্ক মোডে টেক্সট দেখার জন্য জরুরি) */
+input, select {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 15px;
+  background: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  color: var(--text-sub);
+  opacity: 0.7;
+}
+
+/* রেডিও বাটন এবং টেক্সট পাশাপাশি রাখার জন্য */
+.type-selection { 
+  margin: 10px 0 20px 0; 
+  display: flex; 
+  justify-content: center; /* মাঝখানে রাখার জন্য */
+  gap: 40px; /* দুটি অপশনের মধ্যে দূরত্ব */
+  padding: 10px;
+}
+
+.type-selection label {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* রেডিও বাটন এবং লেখার মধ্যে গ্যাপ */
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* রেডিও বাটনের সাইজ একটু বড় এবং সুন্দর করতে */
+.type-selection input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #10b981; /* বাটন কালার */
+}
+
+/* ৭. টেক্সট ও লেবেল */
+.main-balance { font-size: 3rem; font-weight: 800; margin: 15px 0; color: var(--text-main); }
+.label { color: var(--text-sub); font-size: 0.9rem; font-weight: 500; }
+
+/* ৮. ব্যালেন্স ব্যাজ */
+.stat-row { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+.stat-item { 
+  padding: 8px 16px; 
+  border-radius: 30px; 
+  font-size: 0.9rem; 
+  font-weight: 600; 
+}
+.stat-item.green { background: #ecfdf5; color: #059669; }
+.stat-item.red { background: #fef2f2; color: #dc2626; }
+
+/* ৯. বাটন */
+.theme-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.add-btn {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  width: 100%;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+/* ১০. চার্ট লিজেন্ড */
+.legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--text-main); font-size: 14px; }
+.color-box { width: 12px; height: 12px; border-radius: 3px; }
+
+/* ১১. টেবিল */
+.trans-table { width: 100%; border-collapse: collapse; }
+.trans-table th { text-align: left; padding: 12px; color: var(--text-sub); border-bottom: 2px solid var(--border-color); font-size: 13px; }
+.trans-table td { padding: 16px 12px; border-bottom: 1px solid var(--border-color); color: var(--text-main); }
+
+.text-red { color: #ef4444; font-weight: bold; }
+.text-green { color: #10b981; font-weight: bold; }
+
+@media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
