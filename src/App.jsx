@@ -4,7 +4,7 @@ import { Trash2, Sun, Moon, User } from 'lucide-react';
 import './App.css';
 
 function App() {
-  // ১. স্টেট এবং লোকাল স্টোরেজ লজিক
+ 
   const [transactions, setTransactions] = useState(() => {
     const saved = localStorage.getItem('my_finance_data');
     return saved ? JSON.parse(saved) : [];
@@ -13,7 +13,7 @@ function App() {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
   const [form, setForm] = useState({ title: '', amount: '', category: 'Food', type: 'expense' });
 
-  // ২. থিম এবং ডেটা সেভ করা
+  // data set
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
@@ -42,12 +42,12 @@ function App() {
 
   const deleteItem = (id) => setTransactions(transactions.filter(t => t.id !== id));
 
-  // ৩. ক্যালকুলেশন
+ // calculation
   const income = transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
   const expense = transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
   const balance = income - expense;
 
-  // ৪. চার্ট ডেটা
+  // data chart
   const chartData = transactions
     .filter(t => t.type === 'expense')
     .reduce((acc, t) => {
